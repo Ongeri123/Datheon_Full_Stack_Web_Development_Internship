@@ -1,0 +1,643 @@
+/* =====================================================
+   styles.css — TaskFlow
+   Design tokens → layout → components → animations
+   Palette: Cream · Tangerine · Ink  (light theme)
+   ===================================================== */
+
+/* ── Design Tokens ───────────────────────────────────── */
+:root {
+  /* ── Three-colour palette ──────────────────────────
+     Cream     #F5F2ED  page background (warm off-white)
+     Tangerine #FF6B2B  primary accent
+     Ink       #111318  text & dark elements
+  ─────────────────────────────────────────────────── */
+
+  --clr-bg:          #F5F2ED;
+  --clr-surface:     #FFFFFF;
+  --clr-surface-alt: #EDE9E3;
+  --clr-border:      #DDD9D2;
+  --clr-border-soft: #E8E4DE;
+
+  --clr-primary:     #FF6B2B;
+  --clr-primary-h:   #E85A1A;
+  --clr-danger:      #d93025;
+  --clr-success:     #2e9e55;
+  --clr-warning:     #c47c00;
+
+  --clr-text:        #111318;
+  --clr-text-muted:  #6b6660;
+  --clr-text-faint:  #b0aa9f;
+
+  /* Priority colours */
+  --clr-low:    #2e9e55;
+  --clr-medium: #c47c00;
+  --clr-high:   #d93025;
+
+  /* Spacing scale */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-10: 2.5rem;
+
+  /* Typography */
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+
+  /* Radii */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-full: 9999px;
+
+  /* Shadows */
+  --shadow-card:  0 1px 4px rgba(0,0,0,.08), 0 2px 12px rgba(0,0,0,.06);
+  --shadow-modal: 0 8px 40px rgba(0,0,0,.18);
+
+  /* Transitions */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+}
+
+/* ── Base ────────────────────────────────────────────── */
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  color: var(--clr-text);
+  background: var(--clr-bg);
+  min-height: 100vh;
+}
+
+/* ── App Shell ───────────────────────────────────────── */
+.app-wrapper {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--sp-6) var(--sp-4) var(--sp-10);
+}
+
+/* ── Header ──────────────────────────────────────────── */
+.app-header {
+  margin-bottom: var(--sp-6);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--clr-primary);
+  border-radius: var(--r-md);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.brand-name {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--clr-text);
+}
+
+.task-count {
+  font-size: var(--text-sm);
+  color: var(--clr-text-muted);
+  background: var(--clr-surface);
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-full);
+  border: 1px solid var(--clr-border);
+}
+
+/* ── Card ────────────────────────────────────────────── */
+.add-task-card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-5);
+  margin-bottom: var(--sp-4);
+  box-shadow: var(--shadow-card);
+}
+
+/* ── Input Group ─────────────────────────────────────── */
+.input-group {
+  display: flex;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+
+.task-input {
+  flex: 1;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--clr-surface);
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--r-md);
+  color: var(--clr-text);
+  outline: none;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.task-input:focus {
+  border-color: var(--clr-primary);
+}
+
+.task-input.input--error {
+  border-color: var(--clr-danger);
+  animation: shake 0.3s var(--ease);
+}
+
+/* ── Task Meta (category / priority / date row) ───────── */
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  flex: 1;
+  min-width: 110px;
+}
+
+.field-label {
+  font-size: var(--text-sm);
+  color: var(--clr-text-muted);
+  font-weight: 500;
+}
+
+.select {
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--clr-surface);
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--r-md);
+  color: var(--clr-text);
+  outline: none;
+  transition: border-color var(--dur-fast) var(--ease);
+  cursor: pointer;
+}
+
+.select:focus {
+  border-color: var(--clr-primary);
+}
+
+.select--sm {
+  padding: var(--sp-2) var(--sp-3);
+  font-size: var(--text-sm);
+}
+
+/* ── Buttons ─────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-5);
+  border-radius: var(--r-md);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  transition: background var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--clr-primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--clr-primary-h);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--clr-text-muted);
+  border: 1.5px solid var(--clr-border);
+}
+
+.btn-ghost:hover {
+  color: var(--clr-text);
+  border-color: var(--clr-text-muted);
+}
+
+/* ── Controls Row ────────────────────────────────────── */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+
+.search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 160px;
+}
+
+.search-icon {
+  position: absolute;
+  left: var(--sp-3);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-8);
+  background: var(--clr-surface);
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--r-md);
+  color: var(--clr-text);
+  font-size: var(--text-sm);
+  outline: none;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+
+.search-input:focus {
+  border-color: var(--clr-primary);
+}
+
+/* ── Filter Tabs ─────────────────────────────────────── */
+.filter-tabs {
+  display: flex;
+  gap: 2px;
+  background: var(--clr-surface);
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--r-md);
+  padding: 3px;
+}
+
+.filter-tab {
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: calc(var(--r-md) - 2px);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--clr-text-muted);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.filter-tab:hover {
+  color: var(--clr-text);
+}
+
+.filter-tab.active {
+  background: var(--clr-primary);
+  color: var(--clr-bg);
+  font-weight: 700;
+}
+
+/* ── Task List ───────────────────────────────────────── */
+.task-section {
+  margin-bottom: var(--sp-4);
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+/* ── Task Item ───────────────────────────────────────── */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  background: var(--clr-surface);
+  border: 1.5px solid var(--clr-border-soft);
+  border-radius: var(--r-md);
+  padding: var(--sp-3) var(--sp-4);
+  transition: border-color var(--dur-base) var(--ease),
+              box-shadow    var(--dur-base) var(--ease),
+              opacity       var(--dur-base) var(--ease);
+  animation: slideIn var(--dur-base) var(--ease) both;
+}
+
+.task-item:hover {
+  border-color: var(--clr-border);
+  box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+
+.task-item--done {
+  opacity: 0.55;
+}
+
+.task-item--done .task-title {
+  text-decoration: line-through;
+  color: var(--clr-text-muted);
+}
+
+.task-item--dragging {
+  opacity: 0.4;
+  border-style: dashed;
+}
+
+.task-item--drag-over {
+  border-color: var(--clr-primary);
+  box-shadow: 0 0 0 2px rgba(255, 107, 43, 0.25);
+}
+
+.task-item--removing {
+  animation: fadeOut var(--dur-base) var(--ease) forwards;
+}
+
+/* ── Drag Handle ─────────────────────────────────────── */
+.task-drag-handle {
+  color: var(--clr-text-faint);
+  cursor: grab;
+  font-size: 1.1rem;
+  line-height: 1;
+  user-select: none;
+  padding: 0 var(--sp-1);
+  flex-shrink: 0;
+}
+
+.task-drag-handle:active {
+  cursor: grabbing;
+}
+
+/* ── Checkbox ────────────────────────────────────────── */
+.task-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--clr-border);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  color: transparent;
+  transition: background var(--dur-fast) var(--ease),
+              border-color var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease),
+              transform var(--dur-fast) var(--ease);
+}
+
+.task-check:hover {
+  border-color: var(--clr-primary);
+  transform: scale(1.1);
+}
+
+.task-check--done {
+  background: var(--clr-success);
+  border-color: var(--clr-success);
+  color: #fff;
+  animation: popIn var(--dur-base) var(--ease);
+}
+
+/* ── Task Body ───────────────────────────────────────── */
+.task-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-title {
+  display: block;
+  font-size: var(--text-base);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: var(--sp-1);
+  transition: color var(--dur-base) var(--ease);
+}
+
+.task-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+}
+
+/* ── Chips ───────────────────────────────────────────── */
+.chip {
+  display: inline-block;
+  padding: 1px var(--sp-2);
+  border-radius: var(--r-full);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.chip--category {
+  background: rgba(255, 107, 43, 0.10);
+  color: #c44a10;
+}
+
+.chip--priority {
+  color: #fff;
+}
+
+.chip--low    { background: rgba(46,158, 85,.12);  color: var(--clr-low);    }
+.chip--medium { background: rgba(196,124,  0,.12); color: var(--clr-medium); }
+.chip--high   { background: rgba(217, 48, 37,.12); color: var(--clr-high);   }
+
+.chip--date {
+  background: rgba(100,96,90,.10);
+  color: var(--clr-text-muted);
+}
+
+.chip--overdue {
+  background: rgba(217,48,37,.10);
+  color: var(--clr-danger);
+}
+
+/* ── Task Actions ────────────────────────────────────── */
+.task-actions {
+  display: flex;
+  gap: var(--sp-1);
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+.task-item:hover .task-actions {
+  opacity: 1;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-sm);
+  font-size: 0.85rem;
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.icon-btn:hover {
+  background: var(--clr-surface-alt);
+}
+
+.icon-btn--danger:hover {
+  background: rgba(217,48,37,.10);
+}
+
+/* ── Empty State ─────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: var(--sp-10) var(--sp-4);
+  color: var(--clr-text-muted);
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: var(--sp-3);
+}
+
+.empty-text {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  margin-bottom: var(--sp-1);
+}
+
+.empty-sub {
+  font-size: var(--text-sm);
+  color: var(--clr-text-faint);
+}
+
+/* ── Footer ──────────────────────────────────────────── */
+.app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--clr-border-soft);
+}
+
+.footer-info {
+  font-size: var(--text-sm);
+  color: var(--clr-text-muted);
+}
+
+/* ── Modal ───────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 19, 24, 0.45);
+  display: grid;
+  place-items: center;
+  padding: var(--sp-4);
+  animation: fadeIn var(--dur-base) var(--ease);
+  z-index: 100;
+  backdrop-filter: blur(4px);
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal {
+  background: var(--clr-surface);
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-6);
+  width: 100%;
+  max-width: 480px;
+  box-shadow: var(--shadow-modal);
+  animation: slideUp var(--dur-base) var(--ease);
+}
+
+.modal-title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin-bottom: var(--sp-5);
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-6);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-3);
+}
+
+/* ── Animations ──────────────────────────────────────── */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: scale(1); max-height: 200px; }
+  to   { opacity: 0; transform: scale(0.95); max-height: 0; padding: 0; margin: 0; }
+}
+
+@keyframes popIn {
+  0%   { transform: scale(0.6); }
+  70%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-6px); }
+  75%       { transform: translateX(6px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 540px) {
+  .input-group {
+    flex-direction: column;
+  }
+
+  .btn-primary {
+    width: 100%;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-tabs {
+    justify-content: center;
+  }
+
+  .task-actions {
+    opacity: 1; /* always visible on mobile */
+  }
+
+  .app-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-2);
+  }
+}
