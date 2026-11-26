@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="app-wrapper">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-inner">
+          <div class="brand">
+            <span class="brand-icon">✓</span>
+            <h1 class="brand-name">Task Manager</h1>
+          </div>
+          <span class="task-count" id="taskCount">0 tasks</span>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="app-main">
+        <!-- Add Task Card -->
+        <section class="add-task-card" aria-label="Add a new task">
+          <div class="input-group">
+            <input
+              type="text"
+              id="taskInput"
+              class="task-input"
+              placeholder="What needs to be done?"
+              maxlength="120"
+              autocomplete="off"
+              aria-label="Task title"
+            />
+            <button class="btn btn-primary" id="addTaskBtn" aria-label="Add task">
+              <span>Add Task</span>
+            </button>
+          </div>
+
+          <div class="task-meta">
+            <div class="field-group">
+              <label for="categorySelect" class="field-label">Category</label>
+              <select id="categorySelect" class="select" aria-label="Category">
+                <option value="Work">💼 Work</option>
+                <option value="Personal">🏠 Personal</option>
+                <option value="Study">📚 Study</option>
+                <option value="Health">💪 Health</option>
+                <option value="Finance">💰 Finance</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="prioritySelect" class="field-label">Priority</label>
+              <select id="prioritySelect" class="select" aria-label="Priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="dueDateInput" class="field-label">Due Date</label>
+              <input type="date" id="dueDateInput" class="select" aria-label="Due date" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Controls: Search + Filters -->
+        <section class="controls" aria-label="Filter and search tasks">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search tasks…"
+              aria-label="Search tasks"
+            />
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Task status filter">
+            <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-tab" data-filter="active" role="tab" aria-selected="false">Active</button>
+            <button class="filter-tab" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+          </div>
+
+          <div class="category-filter" role="group" aria-label="Category filter">
+            <select id="categoryFilter" class="select select--sm">
+              <option value="all">All Categories</option>
+              <option value="Work">💼 Work</option>
+              <option value="Personal">🏠 Personal</option>
+              <option value="Study">📚 Study</option>
+              <option value="Health">💪 Health</option>
+              <option value="Finance">💰 Finance</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Task List -->
+        <section class="task-section" aria-label="Task list">
+          <ul class="task-list" id="taskList" aria-live="polite" aria-label="Tasks"></ul>
+          <div class="empty-state" id="emptyState" hidden>
+            <p class="empty-icon">📋</p>
+            <p class="empty-text">No tasks here yet.</p>
+            <p class="empty-sub">Add one above to get started.</p>
+          </div>
+        </section>
+
+        <!-- Footer Actions -->
+        <footer class="app-footer">
+          <span class="footer-info" id="footerInfo"></span>
+          <button class="btn btn-ghost" id="clearCompletedBtn">Clear Completed</button>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="modalOverlay" hidden aria-modal="true" role="dialog" aria-label="Edit task">
+      <div class="modal">
+        <h2 class="modal-title">Edit Task</h2>
+        <div class="modal-body">
+          <div class="field-group">
+            <label for="editTaskInput" class="field-label">Title</label>
+            <input type="text" id="editTaskInput" class="task-input" maxlength="120" />
+          </div>
+          <div class="task-meta">
+            <div class="field-group">
+              <label for="editCategory" class="field-label">Category</label>
+              <select id="editCategory" class="select">
+                <option value="Work">💼 Work</option>
+                <option value="Personal">🏠 Personal</option>
+                <option value="Study">📚 Study</option>
+                <option value="Health">💪 Health</option>
+                <option value="Finance">💰 Finance</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="editPriority" class="field-label">Priority</label>
+              <select id="editPriority" class="select">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="editDueDate" class="field-label">Due Date</label>
+              <input type="date" id="editDueDate" class="select" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="cancelEditBtn">Cancel</button>
+          <button class="btn btn-primary" id="saveEditBtn">Save Changes</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/task.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
